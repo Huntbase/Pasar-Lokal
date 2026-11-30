@@ -1,48 +1,12 @@
-/* src/App.css */
-
+/* === Tata letak halaman === */
 .App {
-  font-family: sans-serif;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 20px;
-  max-width: 1200px;
+  padding: clamp(56px, 8vw, 96px) var(--gutter);
 }
 
-/* Judul Halaman */
 .page-title {
-  text-align: center;
-  margin-bottom: 30px;
-  font-size: 2rem;
-}
-
-/* Pagination */
-.pagination {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
-}
-
-.page-btn {
-  background-color: #eee;
-  border: none;
-  margin: 0 5px;
-  padding: 8px 12px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.page-btn:hover {
-  background-color: #ddd;
-}
-
-.page-btn.active {
-  background-color: #007bff;
-  color: #fff;
-}
-
-html,
-body {
-  height: 100%;
-  margin: 0;
+  margin-bottom: 40px;
 }
 
 .page-container {

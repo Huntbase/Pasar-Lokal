@@ -1,13 +1,14 @@
 import React from "react";
-import { useLocation, Link, useNavigate } from "react-router-dom"; // Tambahkan useNavigate
+import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import "./css/SearchResults.css";
 import Navbar from "../Navbar&Footer/Navbar.js";
 import Footer from "../Navbar&Footer/Footer.js";
+import { cariPasar } from "../../Data/data";
 
 function SearchResults() {
-  const location = useLocation();
-  const navigate = useNavigate(); // Inisialisasi navigate
-  const results = location.state?.results || [];
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const results = cariPasar(searchParams.get("q"));
 
   return (
     <>

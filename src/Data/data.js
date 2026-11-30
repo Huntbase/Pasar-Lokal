@@ -406,3 +406,10 @@ export const pasarData = [
 ];
 
 export default pasarData;
+
+// Cari pasar berdasarkan nama, tanpa peduli huruf besar/kecil
+export const cariPasar = (query) => {
+  const q = (query || "").trim().toLowerCase();
+  if (!q) return [];
+  return pasarData.filter((pasar) => pasar.nama.toLowerCase().includes(q));
+};

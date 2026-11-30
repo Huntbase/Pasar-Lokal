@@ -3,8 +3,8 @@ import "./css/Informasi_2.css";
 
 const Informasi = () => {
   return (
-    <div className="container">
-      <h1 className="title">Daftar Mart</h1>
+    <section className="stats-section">
+      <h2 className="stats-title">Pasar &amp; Mart di Bogor</h2>
       <div className="overlay">
         <div className="stats">
           <div className="stat">
@@ -24,7 +24,7 @@ const Informasi = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,167 +1,133 @@
-@import url("https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css");
-
-/* === WRAPPER UTAMA === */
+/* === Halaman Detail Pasar === */
 .market-detail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px;
-  max-width: 800px;
-  margin: auto;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) var(--gutter) 80px;
+}
+
+.market-detail > h2 {
+  margin: 48px 0 20px;
   text-align: center;
 }
 
-/* === HEADER & GAMBAR === */
 .detail-header {
   position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
 }
 
 .detail-image {
   width: 100%;
-  height: 300px;
+  height: clamp(240px, 42vw, 420px);
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
-/* === TOMBOL KEMBALI === */
-.back-button i {
-  font-size: 24px;
+.market-detail .back-button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-.back-button:hover {
-  background: rgba(0, 0, 0, 0.8);
+.market-detail > .back-button {
+  position: static;
+  margin: 0 auto;
+  display: flex;
+  background: var(--green-700);
+  color: #fff;
 }
 
-/* === INFO DETAIL === */
+.market-detail .back-button:hover {
+  transform: translateX(-2px);
+}
+
+.market-detail .back-button i {
+  font-size: 1.4rem;
+}
+
+/* Kartu informasi: label kiri, nilai kanan */
 .detail-info {
-  background: #fff;
-  border-radius: 12px;
-  padding: 2rem;
-  width: 600px;
-  margin: 2rem auto;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
   display: grid;
-  grid-template-columns: max-content 1fr;
-  row-gap: 12px;
-  column-gap: 16px;
-  font-size: 16px;
-  color: #222;
+  grid-template-columns: 200px 1fr;
+  margin: -56px 24px 0;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .detail-info h2 {
-  grid-column: span 2;
-  text-align: center;
-  margin-bottom: 1.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 20px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
 }
 
 .detail-info p {
-  margin: 0;
-  text-align: left;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
 }
 
-/* === TOMBOL DETAIL / LINK GOOGLE MAPS === */
-.detail-button {
-  grid-column: span 2;
-  margin-top: 1.5rem;
-  text-align: center;
-  background-color: #007bff;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  display: inline-block;
-  width: fit-content;
-  justify-self: center;
-  transition: background-color 0.3s;
+.detail-info p strong {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
-.detail-button:hover {
-  background-color: #0056b3;
-}
-
-/* === EMBED GOOGLE MAPS === */
-.map-container {
-  grid-column: span 2;
-  margin-top: 1.5rem;
-  width: 100%;
-  max-width: 100%;
+.detail-info .map-container {
+  grid-column: 1 / -1;
+  margin-top: 16px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
 }
 
-.map-container iframe {
-  width: 100%;
-  height: 300px;
+.detail-info .map-container iframe {
   display: block;
+  width: 100%;
+  height: 360px;
   border: 0;
 }
 
-/* Tambahan atau revisi untuk RESPONSIVE DESIGN */
-@media (max-width: 768px) {
-  .market-detail {
-    padding: 16px;
-  }
-
-  .detail-info {
-    width: 100%;
-    padding: 1.5rem;
-    grid-template-columns: 1fr; /* Ubah ke satu kolom */
-    text-align: left;
-  }
-
-  .detail-info h2 {
-    text-align: center;
-  }
-
-  .detail-button {
-    width: 100%;
-    padding: 10px;
-    font-size: 16px;
-  }
-
-  .map-container {
-    margin-top: 1.2rem;
-  }
-
-  .detail-header {
-    flex-direction: column;
-  }
-
-  .back-button {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    border-radius: 50%;
-    padding: 6px;
-    z-index: 2;
-  }
-
-  .back-button i {
-    font-size: 20px;
-  }
+/* Label "Lokasi di Peta" tidak perlu garis bawah dan berdiri sendiri */
+.detail-info p:has(+ .map-container) {
+  grid-column: 1 / -1;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .detail-info {
-    font-size: 14px;
-    padding: 1rem;
+    grid-template-columns: 1fr;
+    margin: -32px 8px 0;
   }
 
-  .detail-button {
-    font-size: 14px;
-    padding: 8px;
+  /* Label menempel ke nilainya di layar kecil */
+  .detail-info p:has(strong) {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
-  .detail-image {
-    height: 200px;
+  .detail-info p:not(:has(strong)) {
+    padding-top: 2px;
   }
 
-  .map-container iframe {
-    height: 250px;
+  .detail-info .map-container iframe {
+    height: 260px;
   }
 }

@@ -1,27 +1,35 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { pasarData } from "../../Data/data";
 import gambar from "../../Asset/Logo.png";
 import "./css/Navbar.css";
 
 function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "light"
+  );
   const navigate = useNavigate();
 
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {} // mode privat: tema tetap berganti, hanya tidak diingat
+    setTheme(next);
+  };
+
   const handleSearch = (event) => {
-    setSearchQuery(event.target.value.toLowerCase());
+    setSearchQuery(event.target.value);
   };
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
-    if (!searchQuery.trim()) return;
-
-    const filteredResults = pasarData.filter((pasar) =>
-      pasar.nama.toLowerCase().includes(searchQuery)
-    );
-
-    navigate("/search-results", { state: { results: filteredResults } });
+    const q = searchQuery.trim();
+    if (!q) return;
+    // kata kunci di URL: hasil tetap ada saat di-refresh atau link dibagikan
+    navigate(`/search-results?q=${encodeURIComponent(q)}`);
   };
 
   const toggleMenu = () => {
@@ -76,6 +84,16 @@ function Navbar() {
         />
         <button type="submit">Cari</button>
       </form>
+
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+        title={theme === "dark" ? "Mode terang" : "Mode gelap"}
+      >
+        <i className={`bx ${theme === "dark" ? "bx-sun" : "bx-moon"}`}></i>
+      </button>
     </div>
   );
 }

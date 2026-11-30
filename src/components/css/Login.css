@@ -1,53 +1,70 @@
-/* Login.css */
+/* === Halaman Login Admin === */
 .login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #111439; /* Warna latar belakang */
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--gutter);
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(242, 169, 59, 0.25),
+      transparent 40%
+    ),
+    linear-gradient(135deg, var(--green-900), var(--green-700));
 }
 
 .login-box {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  width: min(380px, 100%);
+  padding: 40px 32px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
   text-align: center;
-  width: 350px;
 }
 
 .login-box h2 {
-  margin-bottom: 20px;
-  color: #111439;
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+  font-weight: 800;
 }
 
 .login-box input {
   width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
+  margin-bottom: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.login-box input:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px var(--green-100);
 }
 
 .login-box button {
   width: 100%;
-  padding: 10px;
-  background-color: #007bff;
-  color: white;
-  font-size: 16px;
+  padding: 13px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--green-700);
+  color: #fff;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.2s var(--ease);
 }
 
 .login-box button:hover {
-  background-color: #0056b3;
+  background: var(--green-800);
 }
 
 .error-message {
-  color: red;
-  font-size: 14px;
-  margin-top: 5px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--red-100);
+  color: var(--red-600);
+  font-size: 0.9rem;
+  font-weight: 600;
 }

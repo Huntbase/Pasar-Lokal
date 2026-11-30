@@ -1,96 +1,79 @@
+/* === Bagian "Pasar" (teks + foto) === */
 .beach-cleanup {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
   align-items: center;
-  justify-content: space-between;
-  background-color: #ffffff;
-  padding: 40px;
-  margin-bottom: 1.5rem;
-}
-
-.text-content {
-  flex: 1;
-  max-width: 50%;
+  gap: clamp(32px, 6vw, 80px);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 112px) var(--gutter);
 }
 
 .text-content h1 {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #111439;
-  line-height: 1.2;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  isolation: isolate;
 }
 
 .text-content .highlight {
-  color: #4a90e2;
+  position: relative;
+  color: var(--brand-text);
+}
+
+/* Garis aksen di bawah judul */
+.text-content .highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1em;
+  height: 0.22em;
+  border-radius: var(--radius-pill);
+  background: var(--amber-500);
+  opacity: 0.55;
+  z-index: -1;
 }
 
 .text-content p {
-  font-size: 1rem;
-  color: #333;
-  margin-top: 10px;
-  text-align: justify;
+  margin-top: 24px;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  max-width: 54ch;
 }
 
 .image-container {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+  position: relative;
+}
+
+/* Bentuk dekoratif di belakang foto */
+.image-container::before {
+  content: "";
+  position: absolute;
+  inset: 24px -18px -18px 24px;
+  border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+  background: var(--green-100);
+  z-index: -1;
 }
 
 .image-container img {
   width: 100%;
-  max-width: 500px;
-  border-top-right-radius: 50%;
-  border-top-left-radius: 50%;
+  aspect-ratio: 4 / 4.2;
   object-fit: cover;
+  border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
-/* Untuk tablet & HP besar (≤768px) */
-@media screen and (max-width: 768px) {
+@media (max-width: 860px) {
   .beach-cleanup {
-    flex-direction: column;
-    padding: 30px 20px;
-    text-align: center;
-  }
-
-  .text-content {
-    max-width: 100%;
-    margin-bottom: 20px;
-  }
-
-  .text-content h1 {
-    font-size: 2rem;
-  }
-
-  .text-content p {
-    font-size: 0.95rem;
+    grid-template-columns: 1fr;
+    text-align: left;
   }
 
   .image-container {
-    justify-content: center;
-  }
-
-  .image-container img {
-    max-width: 90%;
-  }
-}
-
-/* Untuk HP kecil (≤480px) */
-@media screen and (max-width: 480px) {
-  .beach-cleanup {
-    padding: 20px 15px;
-  }
-
-  .text-content h1 {
-    font-size: 1.6rem;
-  }
-
-  .text-content p {
-    font-size: 0.9rem;
-  }
-
-  .image-container img {
-    max-width: 100%;
-    border-top-right-radius: 30%;
-    border-top-left-radius: 30%;
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
   }
 }

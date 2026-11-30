@@ -1,113 +1,104 @@
-/* Container utama */
+/* === Halaman Hasil Pencarian === */
 .search-results-container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 80px) var(--gutter);
   text-align: center;
 }
 
-/* Judul */
-.search-results-container h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
-  color: #111439;
-}
-
-/* Jika hasil kosong */
 .no-results {
-  text-align: center;
-  margin: 4rem auto;
-  color: #333;
-  font-size: 1.2rem;
+  max-width: 440px;
+  margin: 40px auto 0;
+  padding: 48px 32px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
 }
 
 .no-results-image {
-  width: 180px;
-  margin-bottom: 20px;
-  opacity: 0.8;
+  width: 140px;
+  margin: 0 auto 20px;
 }
 
-/* Grid hasil pencarian */
+.no-results h3 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.no-results p {
+  margin-bottom: 24px;
+  color: var(--ink-soft);
+}
+
+.search-results-container .back-button {
+  display: inline-flex;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--green-700);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s var(--ease);
+}
+
+.search-results-container .back-button:hover {
+  background: var(--green-800);
+}
+
 .search-results-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  justify-content: center;
-}
-
-/* Kartu pasar */
-.pasar-card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.pasar-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-/* Gambar pasar */
-.pasar-image {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-/* Detail pasar */
-.pasar-details {
-  padding: 15px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
   text-align: left;
 }
 
+.pasar-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.pasar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.pasar-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--green-50);
+}
+
+.pasar-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 4px;
+  padding: 18px 20px 20px;
+}
+
 .pasar-details h3 {
-  font-size: 1.4rem;
-  color: #111439;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+  font-size: 1.1rem;
 }
 
 .pasar-details p {
-  font-size: 1rem;
-  color: #555;
-  margin: 5px 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
 }
 
-/* Tombol Google Maps */
-.map-button {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 10px 15px;
-  background: #111439;
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: bold;
-  transition: background 0.3s ease;
+.pasar-details strong {
+  color: var(--ink);
 }
 
-.map-button:hover {
-  background: #333366;
-}
-
-/* Tombol kembali */
-
-.back-button {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background-color: rgba(0, 123, 255, 0.8);
-  color: white;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  z-index: 10;
-}
-
-.back-button:hover {
-  background-color: #0056b3;
+.pasar-details .map-button {
+  align-self: flex-start;
+  margin-top: 14px;
 }
