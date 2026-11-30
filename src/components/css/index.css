@@ -1,13 +1,340 @@
-body {
+/* === Token desain Pasar Lokal (dipakai semua file CSS) === */
+:root {
+  --green-900: #063d2e;
+  --green-800: #0b5d45;
+  --green-700: #0f7a5a;
+  --green-600: #14936c;
+  --green-100: #e3f4ec;
+  --green-50: #f1faf5;
+  --amber-500: #f2a93b;
+  --amber-600: #db8f1d;
+  --amber-100: #fdf0d9;
+  --red-600: #c8423b;
+  --red-100: #fbe6e4;
+
+  --bg: #fbf8f2;
+  --surface: #ffffff;
+  --ink: #17231e;
+  --ink-soft: #4c5a53;
+  --ink-muted: #7d8a83;
+  --line: #e7e1d6;
+  --brand-text: #0b6b4e;
+  --amber-text: #8a5200;
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  color-scheme: light;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(23, 35, 30, 0.06), 0 2px 8px rgba(23, 35, 30, 0.05);
+  --shadow: 0 6px 24px rgba(23, 35, 30, 0.08);
+  --shadow-lg: 0 18px 48px rgba(23, 35, 30, 0.14);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 48px);
+
+  /* nama lama, dipertahankan agar style lain tidak rusak */
+  --tran-03: all 0.3s var(--ease);
+  --tran-04: all 0.4s var(--ease);
+}
+
+/* === Mode gelap: atribut diatur oleh skrip di public/index.html & tombol di Navbar === */
+:root[data-theme="dark"] {
+  --green-100: #1a3a2e;
+  --green-50: #142a22;
+  --amber-100: #3a2c12;
+  --red-600: #f0857c;
+  --red-100: #3b1c1a;
+
+  --bg: #0c1411;
+  --surface: #141f1a;
+  --ink: #e9f0eb;
+  --ink-soft: #b4c2ba;
+  --ink-muted: #8a9a90;
+  --line: #24332b;
+  --brand-text: #5fd3a5;
+  --amber-text: #f5c06e;
+  --nav-bg: rgba(12, 20, 17, 0.78);
+  color-scheme: dark;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Logo berteks hijau tua: beri latar terang di mode gelap agar tetap terbaca */
+:root[data-theme="dark"] .logo-image {
+  background: #f4f1ea;
+  border-radius: 12px;
+  padding: 4px 8px;
+}
+
+/* Tombol ganti tema */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), border-color 0.2s var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--green-600);
+  transform: rotate(-20deg);
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,
     sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+a {
+  color: var(--brand-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber-500);
+  outline-offset: 2px;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
+}
+
+/* === Komponen bersama === */
+
+/* Tombol utama */
+.btn-primary,
+.card-button,
+.market-button,
+.map-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-700);
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.btn-primary:hover,
+.card-button:hover,
+.market-button:hover,
+.map-button:hover {
+  background: var(--green-800);
+  transform: translateY(-1px);
+}
+
+/* Label tipe pasar / minimarket */
+.card-type,
+.market-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.card-type::before,
+.market-type::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.card-type.pasar,
+.market-type.pasar {
+  background: var(--green-100);
+  color: var(--brand-text);
+}
+
+.card-type.minimarket,
+.market-type.minimarket {
+  background: var(--amber-100);
+  color: var(--amber-text);
+}
+
+/* Bagian bawah kartu */
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* Pagination (Beranda & Daftar Pasar) */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.pagination button,
+.page-btn {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.pagination button:hover:not(:disabled),
+.page-btn:hover {
+  border-color: var(--green-600);
+  color: var(--brand-text);
+}
+
+.pagination button.active,
+.page-btn.active {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: #fff;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Judul bagian dengan garis aksen */
+.page-title,
+.market-card-container > h2,
+.faq-container > h2,
+.contact-info-section > h2,
+.search-results-container > h2 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.page-title::after,
+.market-card-container > h2::after,
+.faq-container > h2::after,
+.contact-info-section > h2::after,
+.search-results-container > h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: var(--radius-pill);
+  background: var(--amber-500);
+}
+
+/* === Sentuhan modern: elemen muncul halus saat di-scroll (tanpa JS) === */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card-container,
+    .market-card,
+    .pasar-card,
+    .stat,
+    .contact-card,
+    .faq-item,
+    .text-content,
+    .image-container,
+    .features,
+    .target-users,
+    .vision-mission {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+
+  /* Foto hero perlahan membesar selama slide tampil */
+  .slick-active .image {
+    animation: hero-zoom 7s ease-out both;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

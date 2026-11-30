@@ -1,306 +1,190 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-
-/* === Global Styles and Reset === */
-* {
-  font-family: "Poppins", sans-serif;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --body-color: #e4e9f7;
-  --sidebar-color: #fff;
-  --primary-color: #695cfe;
-  --primary-color-light: #f6f5ff;
-  --toggle-color: #ddd;
-  --text-color: #707070;
-  --highlight-color: #2a3132;
-  --accent-color: #66a5ad;
-  --tran-03: all 0.3s ease;
-  --tran-04: all 0.4s ease;
-}
-
-/* === Navbar Styling === */
+/* === Navbar === */
 .navbar {
-  width: 100%;
-  background-color: #088c6e;
-  padding: 15px 75px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   position: sticky;
   top: 0;
   z-index: 999;
-  transition: var(--tran-03);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 12px var(--gutter);
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
 .navbar-top {
   display: flex;
-  justify-content: flex-start;
   align-items: center;
-  gap: 20px;
-}
-
-.logo-image {
-  height: 50px;
-  object-fit: contain;
+  justify-content: space-between;
 }
 
 .navbar-logo {
   display: flex;
   align-items: center;
-  animation: fadeSlideIn 0.6s ease forwards;
 }
 
-.navbar-logo:hover {
-  animation: bounceLogo 0.6s ease;
+.logo-image {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s var(--ease);
 }
+
+.navbar-logo:hover .logo-image {
+  transform: scale(1.05);
+}
+
+/* Menu */
 .navbar ul {
   list-style: none;
   display: flex;
-  gap: 25px;
-  transition: var(--tran-04);
+  gap: 4px;
 }
 
 .navbar ul li a {
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 18px;
-  position: relative;
-  transition: var(--tran-03);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.navbar ul li a::before {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 2px;
-  left: 0;
-  bottom: -5px;
-  background-color: var(--accent-color);
-  transition: width 0.3s ease;
+.navbar ul li a i {
+  font-size: 1.15rem;
 }
 
 .navbar ul li a:hover {
-  color: var(--accent-color);
+  background: var(--green-50);
+  color: var(--brand-text);
 }
 
-.navbar ul li a:hover::before {
-  width: 100%;
-}
-
-/* === Search Bar Styling === */
+/* Pencarian */
 .navbar-search {
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: var(--tran-03);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.navbar-search:focus-within {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px var(--green-100);
 }
 
 .navbar-search input {
-  padding: 7px 15px;
-  border-radius: 25px;
-  border: 1px solid var(--highlight-color);
+  width: 180px;
+  padding: 6px 12px;
+  border: none;
   outline: none;
-  font-size: 17px;
-  width: 150px;
-  background-color: #222;
-  color: #fff;
-  transition: width 0.4s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
 }
 
-.navbar-search input:focus {
-  width: 200px;
-  background-color: #111;
-  border-color: var(--accent-color);
-  box-shadow: 0 0 8px var(--accent-color);
-}
-
-.navbar-search input:hover {
-  border-color: var(--accent-color);
-  box-shadow: 0 0 5px #66a5ad66;
-  cursor: text;
+.navbar-search input::placeholder {
+  color: var(--ink-muted);
 }
 
 .navbar-search button {
-  font-size: 17px;
-  padding: 7px 15px;
-  background-color: var(--highlight-color);
-  color: #fff;
+  padding: 7px 18px;
   border: none;
-  border-radius: 25px;
+  border-radius: var(--radius-pill);
+  background: var(--green-700);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background 0.2s var(--ease);
 }
 
 .navbar-search button:hover {
-  background-color: var(--accent-color);
+  background: var(--green-800);
 }
 
-/* === Menu Toggle (Hamburger) === */
+/* Tombol menu (HP) */
 .menu-toggle {
   display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  color: var(--brand-text);
+  font-size: 28px;
   cursor: pointer;
-  font-size: 30px;
-  color: white;
-  z-index: 1000;
-  transition: transform 0.4s ease, opacity 0.3s ease;
+  transition: background 0.2s var(--ease);
 }
 
-.menu-toggle i {
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* Animasi saat hover */
 .menu-toggle:hover {
-  transform: scale(1.1);
+  background: var(--green-50);
 }
 
-/* Tambahan efek saat menu dibuka */
-.menu-toggle.open i {
-  animation: rotateScaleOpen 0.4s ease;
-}
-
-/* Keyframes */
-@keyframes rotateScaleOpen {
-  0% {
-    transform: rotate(0deg) scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: rotate(90deg) scale(1.2);
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(180deg) scale(1);
-  }
-}
-
-/* Animasi saat menutup menu (✖ → ☰) */
-.menu-toggle.close i {
-  animation: rotateScaleClose 0.4s ease;
-}
-
-@keyframes rotateScaleClose {
-  0% {
-    transform: rotate(180deg) scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: rotate(90deg) scale(0.9);
-    opacity: 0.8;
-  }
-  100% {
-    transform: rotate(0deg) scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes fadeSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes bounceLogo {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-/* === Responsive Styling === */
-@media screen and (max-width: 768px) {
+/* === Responsif === */
+@media (max-width: 960px) {
   .navbar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px var(--gutter);
   }
 
   .navbar-top {
     width: 100%;
-    justify-content: space-between;
-    padding: 0 35px;
   }
 
   .menu-toggle {
-    display: block;
-    cursor: pointer;
+    display: grid;
   }
 
   .navbar ul {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
+    order: 3;
     width: 100%;
+    flex-direction: column;
+    gap: 2px;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
-    transform: translateY(-10px);
-    transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.3s ease;
+    transition: max-height 0.35s var(--ease), opacity 0.25s var(--ease);
   }
 
   .navbar ul.active {
-    max-height: 500px;
+    max-height: 320px;
     opacity: 1;
-    transform: translateY(0);
-    margin-top: 10px;
-  }
-
-  .navbar-search {
-    width: 100%;
-    justify-content: center;
-    flex-direction: row;
-    gap: 8px;
-    padding: 10px 0;
-  }
-
-  .navbar-search input {
-    width: 70%;
-    font-size: 16px;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .navbar {
-    padding: 10px 15px;
-  }
-
-  .navbar-logo {
-    font-size: 16px;
-    margin-bottom: 10px;
-  }
-
-  .navbar ul {
-    gap: 8px;
-    margin-bottom: 10px;
-    justify-content: space-evenly;
+    padding-bottom: 6px;
   }
 
   .navbar ul li a {
-    font-size: 14px; /* ukuran tulisan lebih kecil */
+    width: 100%;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
   }
 
   .navbar-search {
-    gap: 5px;
+    order: 2;
+    width: 100%;
+  }
+
+  /* Di HP tombol tema duduk di samping tombol menu */
+  .theme-toggle {
+    position: absolute;
+    top: 12px;
+    right: calc(var(--gutter) + 52px);
+    width: 42px;
+    height: 42px;
   }
 
   .navbar-search input {
-    width: 70%;
-    font-size: 14px; /* ukuran tulisan input lebih kecil */
-    padding-bottom: 10px;
-  }
-
-  .navbar-search button {
-    font-size: 14px; /* ukuran tulisan tombol lebih kecil */
+    flex: 1;
+    width: auto;
+    min-width: 0;
   }
 }

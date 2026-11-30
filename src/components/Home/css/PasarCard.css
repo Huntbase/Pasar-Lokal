@@ -1,131 +1,63 @@
+/* === Kartu pasar (Beranda) === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
 .card-container {
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  transition: transform 0.3s ease;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .card-container:hover {
-  transform: scale(1.02);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-image {
   width: 100%;
-  height: 150px;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
+  background: var(--green-50);
+  transition: transform 0.5s var(--ease);
+}
+
+.card-container:hover .card-image {
+  transform: scale(1.04);
 }
 
 .card-content {
-  padding: 16px;
+  position: relative;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  padding: 18px 20px 20px;
+  background: var(--surface);
 }
 
 .card-title {
   font-size: 1.1rem;
-  font-weight: bold;
-  margin-bottom: 8px;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
 
-.card-location,
+.card-location {
+  color: var(--brand-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .card-city {
-  margin: 2px 0;
-  color: #555;
+  margin-top: 4px;
+  color: var(--ink-muted);
   font-size: 0.9rem;
-}
-
-/* Bagian bawah (tipe dan button) */
-.card-bottom {
-  margin-top: auto; /* Dorong ke bawah */
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 16px;
-}
-
-/* Label tipe pasar/minimarket */
-/* Label tipe pasar/minimarket */
-.card-type {
-  font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 12px;
-  text-transform: capitalize;
-  font-weight: 600;
-  display: inline-block;
-  color: #fff;
-  white-space: nowrap;
-}
-
-.card-type.pasar {
-  background-color: #2e7d32; /* Lebih gelap & profesional */
-}
-
-.card-type.minimarket {
-  background-color: #d32f2f; /* Warna merah elegan */
-}
-
-/* Tombol detail */
-.card-button {
-  background-color: #007bff;
-  color: #fff;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
-}
-
-.card-button:hover {
-  background-color: #0056b3;
-  transform: translateY(-1px);
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* default: 4 kolom */
-  gap: 1.5rem;
-  padding: 1rem;
-}
-/* Untuk layar <= 1200px (laptop kecil / tablet landscape) */
-@media (max-width: 1200px) {
-  .card-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Untuk layar <= 768px (tablet / HP besar) */
-@media (max-width: 768px) {
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-}
-
-/* Untuk layar <= 480px (HP kecil) */
-@media (max-width: 480px) {
-  .card-grid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .card-title {
-    font-size: 1rem;
-  }
-
-  .card-button {
-    padding: 5px 10px;
-    font-size: 0.75rem;
-  }
-
-  .card-type {
-    font-size: 0.7rem;
-    padding: 2px 8px;
-  }
 }

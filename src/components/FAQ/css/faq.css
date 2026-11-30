@@ -1,28 +1,78 @@
+/* === Halaman FAQ === */
 .faq-container {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 80px) var(--gutter);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 40px;
 }
 
 .faq-item {
-  border-bottom: 1px solid #ddd;
-  padding: 10px 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.faq-item:hover {
+  border-color: var(--green-600);
+}
+
+.faq-item:has(.faq-answer) {
+  border-color: var(--green-600);
+  box-shadow: var(--shadow);
 }
 
 .faq-question {
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 24px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Ikon panah di kanan pertanyaan */
+.faq-question span {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green-50);
+  color: var(--brand-text);
+  font-size: 0.7rem;
+}
+
+.faq-item:has(.faq-answer) .faq-question span {
+  background: var(--green-700);
+  color: #fff;
 }
 
 .faq-answer {
-  padding: 10px 0;
-  color: #555;
+  padding: 0 24px 22px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  animation: faq-open 0.25s var(--ease);
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }

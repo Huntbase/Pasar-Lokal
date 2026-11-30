@@ -7,7 +7,19 @@ import "./css/Navbar.css";
 function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "light"
+  );
   const navigate = useNavigate();
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {} // mode privat: tema tetap berganti, hanya tidak diingat
+    setTheme(next);
+  };
 
   const handleSearch = (event) => {
     setSearchQuery(event.target.value.toLowerCase());
@@ -76,6 +88,16 @@ function Navbar() {
         />
         <button type="submit">Cari</button>
       </form>
+
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+        title={theme === "dark" ? "Mode terang" : "Mode gelap"}
+      >
+        <i className={`bx ${theme === "dark" ? "bx-sun" : "bx-moon"}`}></i>
+      </button>
     </div>
   );
 }

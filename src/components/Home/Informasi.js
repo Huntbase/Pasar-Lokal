@@ -19,7 +19,7 @@ const isi = () => {
         </p>
       </div>
       <div className="image-container">
-        <img src={slide1} alt="Beach Cleanup" />
+        <img src={slide1} alt="Suasana pasar di Kota Bogor" />
       </div>
     </section>
   );
