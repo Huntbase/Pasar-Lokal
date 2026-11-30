@@ -53,6 +53,7 @@
   color: var(--ink-soft);
   font-size: 0.95rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
@@ -130,7 +131,7 @@
 }
 
 /* === Responsif === */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .navbar {
     flex-wrap: wrap;
     gap: 10px;
