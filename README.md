@@ -56,6 +56,8 @@ Aplikasi terdiri dari dua sisi:
 ## 🔧 Teknologi yang Digunakan
 
 - React.js — Frontend library
+- Vite — Build tool & dev server
+- Firebase Firestore — Database
 - JavaScript (ES6+)
 - Node.js & NPM
 - Git & GitHub — Version Control
