@@ -1,0 +1,11 @@
+# Dependabot memeriksa paket npm tiap minggu dan membuka pull request
+# bila ada versi baru, supaya celah keamanan tidak menumpuk lagi.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
