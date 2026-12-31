@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import gambar from "../../Asset/Logo.png";
 import "./css/Navbar.css";
 
 function Navbar() {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [params] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(params.get("q") || "");
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light"
