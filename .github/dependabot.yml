@@ -9,3 +9,14 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    # Versi besar alat build/tes ini butuh Node >= 22.12 (komputer pengembang masih Node 20.18)
+    # dan Vite 8 perlu vite.config.js ditulis ulang ke opsi `oxc`. Hanya alat pengembangan,
+    # tidak ikut ke situs. ignore juga menahan security update versi besar untuk paket ini.
+    # shortcut: hapus blok ignore ini setelah Node dinaikkan ke 22/24.
+    ignore:
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]
